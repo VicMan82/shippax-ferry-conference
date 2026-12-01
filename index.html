@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shippax Ferry Conference app</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#26262b">
+<meta name="theme-color" content="#023047">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18,7 +18,7 @@
 <style>
 :root{
   /* Layout: phone-width app shell. Home is a sky-and-sea scene with a red 3x3 tile grid; inner pages are light cards between dark top and bottom bars. */
-  --red:#c8102e; --red-hi:#ff4d66; --bar:#26262b; --ink:#1d1d22; --paper:#f4f2f2; --card:#ffffff; --muted:#686870; --line:#e4e0e1;
+  --red:#c8102e; --red-hi:#ff4d66; --bar:#023047; --ink:#1d1d22; --paper:#f4f2f2; --card:#ffffff; --muted:#686870; --line:#e4e0e1;
   --ok:#1f7a4d;
   --display:'Bebas Neue','Oswald',Impact,'Arial Narrow',sans-serif;
   --body:'Barlow','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -65,18 +65,18 @@ html:-webkit-full-screen #app{height:100%;margin:0 auto;border-radius:0}
 .swoosh{width:56px;height:32px;margin-bottom:3px}
 .logo-sub{font:300 30px/1.1 'Barlow Condensed',var(--body);letter-spacing:.01em;margin-top:4px}
 .logo-img{width:min(60vw,250px);max-height:130px;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.3))}
-.nowpill{display:flex;align-items:center;gap:8px;max-width:100%;background:rgba(22,24,28,.78);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.nowpill{display:flex;align-items:center;gap:8px;max-width:100%;background:rgba(2,48,71,.6);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .nowpill b{font-family:var(--display);font-weight:400;font-size:19px;letter-spacing:.5px;color:var(--red-hi);padding-top:2px}
 .nowpill .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .nowpill .tm{font-variant-numeric:tabular-nums;color:#cfd0d6;flex:none}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--red-hi);flex:none;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vh,18px) 16px;width:100%;max-width:390px;margin:auto 0}
-.tile{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;cursor:pointer;color:#fff;padding:0;min-width:0}
-.tile .sq{width:100%;aspect-ratio:1;background:var(--red);border-radius:19%;display:grid;place-items:center;position:relative;box-shadow:inset 0 0 0 2px rgba(70,0,10,.55),0 4px 12px rgba(0,0,0,.28);transition:transform .12s}
-.tile:active .sq{transform:scale(.96)}
-.tile .sq svg{width:54%;height:54%}
-.tile .lbl{font:400 clamp(19px,5.6vw,27px)/1 var(--display);letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.45);white-space:nowrap;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:390px;margin:auto 0}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.4vh,9px);aspect-ratio:1/1.08;min-width:0;padding:10px 4px;border-radius:21px;border:1px solid rgba(255,255,255,.38);background:rgba(2,48,71,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .12s,background .12s}
+.tile:active{transform:scale(.96);background:rgba(2,48,71,.58)}
+.tile svg{width:42%;height:auto;flex:none}
+.tile .lbl{font:400 clamp(16px,4.7vw,20px)/1 var(--display);letter-spacing:.3px;text-shadow:0 1px 2px rgba(0,0,0,.35);white-space:nowrap;text-transform:uppercase}
+.tile .bar{width:22px;height:3px;border-radius:2px;background:#cc1616;flex:none}
 .tbadge{position:absolute;top:-7px;right:-7px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:#fff;color:var(--red);font:700 14px/26px var(--body);text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 
 /* Bottom nav */
@@ -635,7 +635,7 @@ function afterRender(v){
  if(v.v==='searchRoot'&&!v.focused){v.focused=1;const q=$('#q');if(q)q.focus()}
  if(v.v==='homeRoot'){fitLabels();fitHome()}
 }
-function fitLabels(){const L=[...document.querySelectorAll('.tile .lbl')];if(!L.length)return;L.forEach(l=>l.style.fontSize='');let k=1;L.forEach(l=>{const max=l.parentElement.offsetWidth+12,w=l.scrollWidth;if(w>max)k=Math.min(k,max/w)});if(k<1){const fs=parseFloat(getComputedStyle(L[0]).fontSize);L.forEach(l=>l.style.fontSize=(fs*k).toFixed(1)+'px')}}
+function fitLabels(){const L=[...document.querySelectorAll('.tile .lbl')];if(!L.length)return;L.forEach(l=>l.style.fontSize='');let k=1;L.forEach(l=>{const max=l.parentElement.clientWidth-10,w=l.scrollWidth;if(w>max)k=Math.min(k,max/w)});if(k<1){const fs=parseFloat(getComputedStyle(L[0]).fontSize);L.forEach(l=>l.style.fontSize=(fs*k).toFixed(1)+'px')}}
 // Shrink the tile grid until the whole home screen fits the screen height, so it never scrolls.
 function fitHome(){const h=document.querySelector('.home'),g=document.querySelector('.home .grid');if(!h||!g)return;g.style.maxWidth='';fitLabels();
  for(let i=0;i<4;i++){const over=h.scrollHeight-h.clientHeight;if(over<=0)break;const gh=g.offsetHeight,gw=g.offsetWidth;g.style.maxWidth=Math.max(220,Math.floor(gw*(gh-over-2)/gh))+'px';fitLabels()}}
@@ -696,7 +696,7 @@ function nowStrip(){
 const VIEWS={};
 VIEWS.homeRoot=()=>{
  const ua=unreadAnn();
- const tiles=S.tiles.filter(t=>!t.hidden).map(t=>'<button class="tile" data-act="open" data-s="'+t.id+'"><span class="sq">'+icon(t.id)+(t.id==='announcements'&&ua?'<span class="tbadge">'+ua+'</span>':'')+'</span><span class="lbl">'+esc(t.label)+'</span></button>').join('');
+ const tiles=S.tiles.filter(t=>!t.hidden).map(t=>'<button class="tile" data-act="open" data-s="'+t.id+'">'+icon(t.id)+'<span class="lbl">'+esc(t.label)+'</span><span class="bar" aria-hidden="true"></span>'+(t.id==='announcements'&&ua?'<span class="tbadge">'+ua+'</span>':'')+'</button>').join('');
  return homeWrap(logoHTML()+nowStrip()+'<nav class="grid" aria-label="Conference sections">'+tiles+'</nav>');
 };
 
