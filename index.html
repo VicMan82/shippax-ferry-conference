@@ -57,8 +57,8 @@ button{font:inherit;color:inherit}
 .fsbtn svg{width:22px;height:22px}
 html:fullscreen #app{height:100%;margin:0 auto;border-radius:0}
 html:-webkit-full-screen #app{height:100%;margin:0 auto;border-radius:0}
-.home{position:relative;z-index:1;height:100%;overflow-y:auto}
-.home-inner{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:max(52px,10vh) 16px 28px;gap:22px}
+.home{position:relative;z-index:1;height:100%;overflow-y:auto;overscroll-behavior:contain}
+.home-inner{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:clamp(24px,7vh,64px) 16px clamp(12px,2.5vh,24px);gap:clamp(10px,2.2vh,22px)}
 .logo{color:#fff;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 .logo-top{display:flex;align-items:flex-end;gap:6px}
 .logo-word{font:800 34px/1 var(--body);letter-spacing:.02em}
@@ -71,7 +71,7 @@ html:-webkit-full-screen #app{height:100%;margin:0 auto;border-radius:0}
 .nowpill .tm{font-variant-numeric:tabular-nums;color:#cfd0d6;flex:none}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--red-hi);flex:none;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 16px;width:100%;max-width:390px;margin-top:clamp(16px,7vh,90px)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vh,18px) 16px;width:100%;max-width:390px;margin:auto 0}
 .tile{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;cursor:pointer;color:#fff;padding:0;min-width:0}
 .tile .sq{width:100%;aspect-ratio:1;background:var(--red);border-radius:19%;display:grid;place-items:center;position:relative;box-shadow:inset 0 0 0 2px rgba(70,0,10,.55),0 4px 12px rgba(0,0,0,.28);transition:transform .12s}
 .tile:active .sq{transform:scale(.96)}
@@ -633,11 +633,15 @@ function afterRender(v){
  if(v.v==='section'&&v.s==='programme'&&!v.didScroll){v.didScroll=1;const live=$('.sess.live');if(live&&c&&!v.scroll){c.scrollTop=Math.max(0,live.offsetTop-c.offsetTop-c.clientHeight/2+live.offsetHeight/2)}}
  if(v.v==='chat'){const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
  if(v.v==='searchRoot'&&!v.focused){v.focused=1;const q=$('#q');if(q)q.focus()}
- if(v.v==='homeRoot')fitLabels();
+ if(v.v==='homeRoot'){fitLabels();fitHome()}
 }
 function fitLabels(){const L=[...document.querySelectorAll('.tile .lbl')];if(!L.length)return;L.forEach(l=>l.style.fontSize='');let k=1;L.forEach(l=>{const max=l.parentElement.offsetWidth+12,w=l.scrollWidth;if(w>max)k=Math.min(k,max/w)});if(k<1){const fs=parseFloat(getComputedStyle(L[0]).fontSize);L.forEach(l=>l.style.fontSize=(fs*k).toFixed(1)+'px')}}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitLabels);
-window.addEventListener('resize',fitLabels);
+// Shrink the tile grid until the whole home screen fits the screen height, so it never scrolls.
+function fitHome(){const h=document.querySelector('.home'),g=document.querySelector('.home .grid');if(!h||!g)return;g.style.maxWidth='';fitLabels();
+ for(let i=0;i<4;i++){const over=h.scrollHeight-h.clientHeight;if(over<=0)break;const gh=g.offsetHeight,gw=g.offsetWidth;g.style.maxWidth=Math.max(220,Math.floor(gw*(gh-over-2)/gh))+'px';fitLabels()}}
+function fitAll(){fitLabels();fitHome()}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+window.addEventListener('resize',fitAll);
 function renderNav(){
  const n=$('#nav');const u=me();if(!u){n.hidden=true;n.innerHTML='';return}
  n.hidden=false;
