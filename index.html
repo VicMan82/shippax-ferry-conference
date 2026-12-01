@@ -453,78 +453,103 @@ function seed(){
   U({email:'maria.santos@example.com',status:'invited',invitedAt:t-D,groups:[gDel.id,gExc.id]})];
  const SP=(name,title,company,bio)=>({id:nid(),name,title,company,bio,photo:null,groups:[]});
  const speakers=[
-  SP('Frederik Erdmann','Moderator and contributing correspondent','Shippax','Shippax correspondent since 1996 and working in shipping since 1999, including positions at Sartori & Berger and Wyker Dampfschiffs-Reederei. Runs his own maritime consultancy and lectures at Flensburg University of Applied Sciences. Elected mayor of Rügge in 2023.'),
+  SP('Frederik Erdmann','Moderator and contributing correspondent','Shippax','Shippax correspondent since 1996 and working in shipping since 1999, including positions at Sartori & Berger and in the management team of Wyker Dampfschiffs-Reederei. Runs Frederik Erdmann Maritime Consulting and lectures at Flensburg University of Applied Sciences. Elected mayor of Rügge in 2023, with a strong interest in ferry design and maritime history.'),
   SP('Alan Lam','Co-moderator, correspondent and analyst','Shippax','Freelance journalist and maritime transport researcher based in Hong Kong and Austria. Has contributed to Shippax publications since 2010 and compiles market reports for investors, lenders and suppliers.'),
   SP('ABB speaker','To be announced','ABB',''),
-  SP('Diego Caride','Business Development Director, Marine Division','Ingeteam',"Leads Ingeteam's global maritime strategy. Long background in the naval sector and almost a decade at Ingeteam, including a period as managing director of Ingeteam China."),
-  SP('Heidi Nag Flikka','CEO','Fjord Line',"CEO of Fjord Line since 1 July 2026, succeeding Brian Thorsted Hansen. Member of the company's board since 2020 and CFO in 2019–2020. Previously headed Flekkefjord Sparebank."),
+  SP('Diego Caride','Business Development Director, Marine Division','Ingeteam',"Leads Ingeteam's global maritime strategy, focusing on propulsion systems for electric and hybrid vessels. Almost a decade at Ingeteam, including periods as managing director of Ingeteam China and business unit director of the former Marine Systems Division."),
+  SP('Robert Clifford','Founder and Chairman','Incat','Founder of the Incat Group and a pioneer of aluminium vehicle and passenger ferries. Over more than five decades he has taken the company from small commuter vessels to large ocean-going RoPax ferries. Holds an honorary doctorate in engineering and the Order of Australia, keeps his master\'s certificates and still attends sea trials from the bridge. Has served on the DNV Ferry Committee and Interferry.'),
+  SP('Mike Corrigan','CEO','Interferry',"Leads Interferry, the trade association for the worldwide ferry industry, and its work with regulators such as the IMO. Previously CEO of BC Ferries, after senior roles at WestCoast Energy. MBA from the University of Victoria."),
+  SP('Heidi Nag Flikka','CEO','Fjord Line',"CEO of Fjord Line since 1 July 2026, succeeding Brian Thorsted Hansen. Member of the company's board since 2020 and CFO in 2019–2020. Previously managing director of Flekkefjord Sparebank."),
+  SP('Manos Giakoumelis','CEO','Liknoss','Leads the technology strategy and development of large-scale reservation and distribution platforms for ferry and maritime travel in several international markets. More than 15 years in product and engineering leadership.'),
   SP('Peep Jalakas','CEO','AS Tallink Grupp','Joined Tallink Grupp in April 2026 after more than 20 years in finance, most recently as head of corporate banking and management board member at SEB Estonia.'),
-  SP('Tomas Karlsson','CEO','Eckerö Linjen','Has led Eckerö Linjen since 2009, running its ferry service between Sweden and Åland.'),
-  SP('Magnus Müller','Chief Executive Officer','Telenor Maritime',"More than 20 years in telecommunications, including senior leadership roles in Europe and Asia. Leads Telenor Maritime's work on connected maritime operations."),
-  SP('Achille Onorato','Vice Chairman and CEO','Moby S.p.A.','Fifth-generation shipowner. In leadership roles at Moby since 2012 and CEO since 2016. Also chairs Toremar and Agemar and is vice chairman of Assarmatori.'),
-  SP('Bruce Peter','Professor of Design History','Glasgow School of Art','Researches merchant ship design and passenger shipping. Recent work covers DFDS and Tor Line; current projects include Finnish shipbuilding and ocean liner travel.'),
-  SP('Marcus Risberg','CEO','Viking Line','CEO of Viking Line since 3 November 2025. Previously CEO of Destination Gotland, with earlier senior roles at Silja Line and Tallink Grupp, including managing director of Tallink Silja.'),
-  SP('Noah Silberschmidt','Founder, CEO and Board Member','Silverstream Technologies',"Founded Silverstream in 2010. The company's patented air lubrication system reduces hull friction, and the Financial Times ranked it fourth among Europe's fastest-growing companies in 2023. Previously spent 17 years in investment banking."),
-  SP('Oier Urrutia Madariaga','Key Account Manager, Marine Drives & Automation','Ingeteam',"Manages strategic customer relationships and business development for Ingeteam's marine propulsion and automation solutions."),
-  SP("Giosue' Vezzuto",'Executive Vice President','RINA Marine',"Joined RINA in 1997 and has worked in classification, fire protection engineering and regional management in Asia and northern Europe. Returned to RINA's Genoa headquarters in 2018 and has led RINA Marine since late 2019.")];
+  SP('Tomas Karlsson','CEO','Eckerö Linjen','Has led Eckerö Linjen since 2009, responsible for the strategic and operational development of its ferry service between Sweden and Åland.'),
+  SP('Sergey Kravchenko','Chairman of the Management Board','Tallinn Shipyard','Naval architect and marine engineer from a third-generation maritime family. Joined Tallinn Shipyard in 2014 as project manager for conversions, became technical director and has chaired the management board since 2021. His work covers ship repair, conversion and modernisation.'),
+  SP('Oskar Levander','VP Strategy & Business Development','Kongsberg Maritime','Finnish naval architect based in Turku who leads strategy and business development for sustainable shipping and ship intelligence. More than 20 years working on new marine technologies, including LNG propulsion, autonomous vessels and decarbonisation.'),
+  SP('Magnus Müller','Chief Executive Officer','Telenor Maritime',"More than 20 years in telecommunications, including senior leadership roles in Europe and Asia. Leads Telenor Maritime's work on smarter, more connected maritime operations for passengers and crew."),
+  SP('Achille Onorato','Vice Chairman and CEO','Moby S.p.A.','Fifth-generation shipowner. CEO of Toremar from 2012, vice executive chairman of Moby from 2015 and CEO since 2016. Also chairs Toremar and Agemar and is vice chairman of Assarmatori.'),
+  SP('Bruce Peter','Professor of Design History','Glasgow School of Art','Has written extensively on merchant ship design and passenger shipping, most recently histories of DFDS and Tor Line. Currently working on a history of Finnish shipbuilding and helping the Victoria & Albert Museum curate an exhibition on ocean liner travel.'),
+  SP('Marcus Risberg','CEO','Viking Line','CEO of Viking Line since 3 November 2025. Previously CEO of Destination Gotland, with earlier roles at Silja Line and Tallink Grupp, including managing director of TallinkSilja AB in 2015–2021. Grew up on Åland.'),
+  SP('Noah Silberschmidt','Founder, CEO and Board Member','Silverstream Technologies',"Founded Silverstream in 2010. Its patented air lubrication system reduces frictional resistance on the hull, cutting net fuel consumption by an average of 5–10%, and is installed on more than 100 vessels. The Financial Times ranked the company fourth among Europe's fastest-growing businesses in 2023. Previously spent 17 years in investment banking."),
+  SP('Oier Urrutia Madariaga','Key Account Manager, Marine Drives & Automation','Ingeteam',"Manages strategic customer relationships and business development for Ingeteam's propulsion and automation solutions for electric and hybrid vessels."),
+  SP("Giosue' Vezzuto",'CEO','RINA Marine',"Naval architect and marine engineer who joined RINA in 1997 after working at an Italian Navy repair yard. Has worked in classification and fire protection approval and in RINA Marine operations in Naples, Singapore, Rotterdam and Shanghai. Back at RINA's Genoa headquarters since 2018 and responsible for RINA Marine since late 2019.")];
  const d1='2027-04-20',d2='2027-04-21',d3='2027-04-22';
  const TBC='Draft: time and speakers to be confirmed.';
  const SE=(date,start,end,title,location,speakers,description,groups)=>({id:nid(),date,start,end,title,location:location||'',speakers:speakers||[],description:description||'',groups:groups||[]});
  const programme=[
-  SE(d1,'13:00','14:15','Registration and boarding','Stadsgården terminal, Stockholm',[],'Collect your badge and cabin key at the Shippax registration desk.'),
-  SE(d1,'13:45','14:15','Speaker briefing','Conference room',[],'Timings and technical set-up for all speakers and moderators.',[gSpk.id,gOrg.id]),
-  SE(d1,'14:30','15:00','Welcome and opening','Conference hall',[],'Opening of the 24th Shippax Ferry Conference. Theme: optimising vessel lifecycles.'),
-  SE(d1,'15:00','16:00','Keynote speakers','Conference hall',[],TBC),
-  SE(d1,'16:00','16:30','Coffee break in the exhibition','Exhibition area'),
-  SE(d1,'16:30','17:30','RoPax and RoRo ferry executives panel debate','Conference hall',[],TBC),
-  SE(d1,'17:30','18:15','Ferry industry performance and megatrends','Conference hall',[],TBC),
-  SE(d1,'19:30','23:00','Welcome dinner','Main restaurant'),
-  SE(d2,'09:00','10:00','Shipbuilding market debate','Conference hall',[],TBC),
-  SE(d2,'10:00','10:30','Coffee break in the exhibition','Exhibition area'),
-  SE(d2,'10:30','11:15','Financing, insurance and ship recycling','Conference hall',[],TBC),
-  SE(d2,'11:15','12:00','New ships and projects','Conference hall',[],TBC),
-  SE(d2,'12:00','13:00','Lunch','Main restaurant'),
-  SE(d2,'13:30','16:00','Excursions in Helsinki','Ashore',[],'See Excursions.'),
-  SE(d2,'16:45','17:30','Interferry update','Conference hall',[],TBC),
-  SE(d2,'19:30','23:30','Shippax Awards and gala dinner','Main restaurant',[],'Dress code: dark suit or equivalent.'),
-  SE(d3,'07:30','08:45','Breakfast','Main restaurant'),
-  SE(d3,'08:45','09:30','New technologies and inspirations','Conference hall',[],TBC),
-  SE(d3,'09:30','09:50','Closing remarks','Conference hall')];
+  SE(d1,'08:45','15:20','Check-in at the terminal',"Viking Line's terminal Stadsgården, Tegelvikshamn",[],'Bring your passport, or national ID for European citizens. At check-in you receive your boarding card, badge, programme, delegates list, table seating and an information folder.'),
+  SE(d1,'11:00','12:00','Embarkation and welcome coffee','Exhibition area',[],'Embarkation starts at 11.00. Welcome coffee in the exhibition area, sponsored by Stena RoRo.'),
+  SE(d1,'11:15','11:45','Speaker briefing','Conference hall',[],'Draft: timings and technical set-up for speakers and moderators.',[gSpk.id,gOrg.id]),
+  SE(d1,'12:00','12:30','Welcome and opening','Conference hall',[],'The 24th Shippax Ferry Conference begins. Theme: optimising vessel lifecycles.'),
+  SE(d1,'12:30','13:30','Keynote speakers','Conference hall',[],TBC),
+  SE(d1,'13:30','14:30','Lunch','Main restaurant',[],'Draft time.'),
+  SE(d1,'14:30','15:30','RoPax and RoRo ferry executives panel debate','Conference hall',[],TBC),
+  SE(d1,'15:30','16:00','Coffee break in the exhibition','Exhibition area',[],'Draft time. VIKING CINDERELLA departs from Stockholm at 16.00.'),
+  SE(d1,'16:00','17:00','Ferry industry performance and megatrends','Conference hall',[],TBC),
+  SE(d1,'17:00','17:45','Shipbuilding market debate','Conference hall',[],TBC),
+  SE(d1,'19:30','23:00','Welcome dinner','Main restaurant',[],'Draft time.'),
+  SE(d2,'09:00','10:00','Financing, insurance and ship recycling','Conference hall',[],TBC),
+  SE(d2,'10:00','10:30','Coffee break in the exhibition','Exhibition area',[],'Draft time. VIKING CINDERELLA arrives in Helsinki at 10.10.'),
+  SE(d2,'10:30','11:30','New ships and projects','Conference hall',[],TBC),
+  SE(d2,'11:30','12:15','Interferry update','Conference hall',[],TBC),
+  SE(d2,'12:15','13:15','Lunch','Main restaurant',[],'Draft time.'),
+  SE(d2,'13:30','16:30','Time in Helsinki','Ashore',[],'Draft. See Excursions. VIKING CINDERELLA departs from Helsinki at 17.00.'),
+  SE(d2,'17:00','18:00','New technologies and inspirations','Conference hall',[],TBC),
+  SE(d2,'19:30','23:30','Shippax Awards and gala dinner','Main restaurant',[],'Draft time.'),
+  SE(d3,'07:00','09:30','Breakfast','Main restaurant',[],'The conference ends after breakfast. VIKING CINDERELLA arrives in Stockholm at 10.10.')];
  const T=(date,time,title,note)=>({id:nid(),date,time,title,note:note||'',groups:[]});
- const timetable=[T(d1,'13:00','Boarding opens','Stadsgården terminal, Stockholm'),T(d1,'16:30','Departure from Stockholm'),T(d2,'10:10','Arrival in Helsinki','Katajanokka terminal'),T(d2,'16:30','All aboard','Excursion groups back on board'),T(d2,'17:00','Departure from Helsinki'),T(d3,'10:00','Arrival in Stockholm','Disembarkation')];
+ const timetable=[
+  T(d1,'08:45','Check-in opens',"Viking Line's terminal Stadsgården, Tegelvikshamn. Bring your passport, or national ID for European citizens."),
+  T(d1,'11:00','Embarkation','Welcome coffee in the exhibition area, sponsored by Stena RoRo. Cabins are ready during the afternoon; luggage is stored on board until then.'),
+  T(d1,'12:00','Conference begins'),
+  T(d1,'15:20','Check-in closes'),
+  T(d1,'16:00','Departure from Stockholm','VIKING CINDERELLA'),
+  T(d2,'10:10','Arrival in Helsinki'),
+  T(d2,'17:00','Departure from Helsinki'),
+  T(d3,'10:10','Arrival in Stockholm','The conference ends after breakfast. Buses to the Central Station leave from outside the terminal.')];
  const O=(name,o)=>Object.assign({id:nid(),name,logo:null,description:'',website:'',groups:[]},o);
  const ORG={
-  telenor:['Telenor Maritime','Maritime connectivity and digital services for shipowners. Part of the Telenor Group, based in Arendal, Norway.','http://www.telenormaritime.com'],
-  rina:['RINA','Classification and certification services, plus the SERTICA software for fleet performance and electronic logbooks.','http://www.rina.org'],
-  abb:['ABB Marine & Ports','Electrical, digital and automation solutions for vessels, ports and terminals.','http://www.abb.com/marine'],
-  blrt:['BLRT Repair Yards','Ship repair yards in Estonia, Lithuania and Finland, part of BLRT Grupp.','https://blrtyards.com/en/'],
-  brax:['Brax Shipping','Gothenburg-based shipbrokers for sale and purchase, chartering and newbuilding of ferries, RoPax, cruise and RoRo ships.','http://www.braxship.com'],
-  carus:['Carus','IT systems for ferry and cruise operators, covering reservations, onboard services and port automation.','http://www.carus.com'],
-  damen:['Damen','Family-owned shipyard group covering ferry design and building, electric and hybrid vessels, and support services.','http://www.damen.com'],
-  hogia:['Hogia Ferry Systems','Swedish supplier of reservation, ticketing, passenger information and terminal systems, with an API for integrations.','http://www.hogiaferrysystems.com'],
-  ingeteam:['Ingeteam','Electric propulsion equipment for ships, including frequency converters, motors and generators.','https://www.ingeteam.com/'],
-  macgregor:['MacGregor','Cargo and load handling solutions for maritime and offshore operations.','https://www.macgregor.com/'],
-  mercy:['Mercy Ships','Charity running hospital ships that provide free surgery and healthcare in sub-Saharan Africa, crewed by volunteers.','https://www.mercyships.org'],
-  nowhere:['Nowhere Networks','High-speed maritime internet networks, delivered as a fully managed service for a monthly fee.','http://www.nowherenetworks.com/'],
-  silver:['Silverstream Technologies','Air lubrication system that reduces fuel consumption and emissions for shipowners and shipyards.','https://silverstream-tech.com/segments/roro-and-pctc/'],
-  stena:['Stena RoRo','Designs, builds and charters RoRo and RoPax tonnage and supplies tailor-made ship solutions.','http://www.stenaroro.com'],
-  viking:['Viking Line','Finnish cruise ferry operator founded on Åland in 1959, serving routes across the northern Baltic. Operator of VIKING CINDERELLA.','https://www.vikingline.com/']};
+  telenor:['Telenor Maritime','Maritime connectivity and digitalisation services since 2004, headquartered in Arendal, Norway. Connects more than 100 shipowners through 500+ installations on vessels and offshore platforms. Part of the Telenor Group.','http://www.telenormaritime.com'],
+  rina:['RINA','Multinational company providing classification, certification and engineering services across the ship lifecycle; a founding member of IACS. Its SERTICA suite covers fleet performance management and electronic logbooks.','http://www.rina.org'],
+  abb:['ABB Marine & Ports','Electrical, digital and connected solutions for vessels, ports and terminals, combining power, automation and advisory services to improve efficiency and uptime.','http://www.abb.com/marine'],
+  blrt:['BLRT Repair Yards','Ship repair yards in Estonia, Lithuania and Finland, part of BLRT Grupp. More than 270 vessels maintained a year in seven docks, with repair services and green solutions for regulatory compliance.','https://blrtyards.com/en/'],
+  brax:['Brax Shipping','Shipbrokers in Gothenburg since 1982, specialising in sale and purchase and chartering of ferries, RoPax, cruise ships and RoRo, and newbuilding programmes in the RoPax and cruise segments.','http://www.braxship.com'],
+  carus:['Carus','IT systems for ferry and cruise operators: reservations with mobile check-in, boarding and digital cabin keys, onboard services management and port automation.','http://www.carus.com'],
+  damen:['Damen','Family-owned shipyard group with more than 95 years in design, shipbuilding, conversion and repair, including electric and hybrid ferries, charging infrastructure and lifecycle services.','http://www.damen.com'],
+  hogia:['Hogia Ferry Systems','Swedish software supplier of reservation and ticketing systems, real-time passenger information and terminal operating solutions for ferry operators and ports, with the BOOKIT API for integrations.','http://www.hogiaferrysystems.com'],
+  ingeteam:['Ingeteam','Electrical propulsion solutions for the marine industry, with frequency converters, motors and generators powering more than 1,000 vessels.','https://www.ingeteam.com/'],
+  interferry:['Interferry','International association representing the worldwide ferry industry, with more than 230 members from 35 countries. Runs the annual Interferry conference and represents the industry at the IMO and the EU.','http://www.interferry.com'],
+  kongsberg:['Kongsberg','Maritime technology company covering ship design, propulsion, navigation, automation, digital solutions and lifecycle services, with systems on more than 30,000 vessels.','https://www.kongsberg.com/'],
+  liknoss:['Liknoss','Technology group developing reservation and distribution solutions for the travel industry, including ferry operators.','https://www.liknoss.com/'],
+  macgregor:['MacGregor','Cargo and load handling solutions for maritime and offshore operations, from newbuilding to upgrades and modernisations.','https://www.macgregor.com/'],
+  mercy:['Mercy Ships','Operates a charity hospital ship providing free surgery and healthcare in sub-Saharan Africa, crewed by volunteers.','https://www.mercyships.org'],
+  nowhere:['Nowhere Networks','Builds and manages high-speed maritime internet networks, offered as a turnkey service for a monthly fee.','http://www.nowherenetworks.com/'],
+  silver:['Silverstream','Air lubrication system that improves maritime energy efficiency, working with owners, charterers and shipyards.','https://silverstream-tech.com/segments/roro-and-pctc/'],
+  stena:['Stena RoRo','Builds and charters RoRo and RoPax tonnage and supplies tailor-made ship solutions to operators worldwide.','http://www.stenaroro.com'],
+  viking:['Viking Line','Finnish shipping company founded on Åland in 1959 and headquartered in Mariehamn, operating cruise ferries between Finland, Sweden, Åland and Estonia. Operator of VIKING CINDERELLA.','https://www.vikingline.com/']};
  const org=(k,extra)=>O(ORG[k][0],Object.assign({description:ORG[k][1],website:ORG[k][2]},extra));
- const sponsors=[org('telenor',{tier:'Main sponsor'}),org('rina',{tier:'Main sponsor'})].concat(['abb','blrt','brax','carus','damen','hogia','ingeteam','macgregor','mercy','nowhere','silver','stena','viking'].map(k=>org(k,{tier:'Sponsor'})));
- const exhibitors=['abb','hogia','ingeteam','mercy','nowhere','rina','silver','telenor'].map(k=>org(k,{stand:''}));
+ const sponsors=[org('telenor',{tier:'Main sponsor'}),org('rina',{tier:'Main sponsor'})].concat(['abb','blrt','brax','carus','damen','hogia','interferry','macgregor','stena','viking'].map(k=>org(k,{tier:'Sponsor'})));
+ const exhibitors=['abb','hogia','ingeteam','interferry','kongsberg','liknoss','mercy','nowhere','rina','silver','telenor'].map(k=>org(k,{stand:''}));
  const AR=(title,body,groups)=>({id:nid(),title,body,image:null,groups:groups||[]});
- const goodtoknow=[AR('About the 2027 conference','The 24th Shippax Ferry Conference takes place on board VIKING CINDERELLA, Stockholm–Helsinki–Stockholm, 20–22 April 2027. Theme: optimising vessel lifecycles.\n\nMain programme sessions: RoPax and RoRo ferry executives panel debates, shipbuilding market debates, financing, insurance and ship recycling, keynote speakers, new ships and projects, ferry industry performance and megatrends, new technologies and inspirations, an Interferry update and the Shippax Awards.\n\nThe detailed programme and timetable will be published later.'),AR('Registration and badges','The Shippax registration desk opens at 13:00 on 20 April in the terminal and moves on board after departure.\n\nPlease wear your badge at all sessions and meals.'),AR('Wi-Fi on board','The network name and password are printed on the back of your badge.'),AR('Cabins and luggage','Cabin keys are handed out at registration. Leave your luggage in your cabin before the opening session.'),AR('Time zones','Finland is one hour ahead of Sweden. All times in the app are local time on board.'),AR('Dress code','Business casual during the day. Dark suit or equivalent for the Shippax Awards and gala dinner.'),AR('Speaker information','Send your final presentation to the organisers by 15 April. A technician is in the conference hall 30 minutes before each session.',[gSpk.id,gOrg.id]),AR('Contact the organisers','Send a message to an organiser in the app, or find us at the registration desk.')];
- const excursions=[{id:nid(),title:'Helsinki walking tour',date:d2,start:'13:30',end:'16:00',meeting:'At the gangway, 13:15',description:'A guided walk through the city centre and the South Harbour. Participants are in the Helsinki walking tour group and get reminders by push message.',image:null,groups:[]},{id:nid(),title:'Ferry terminal visit',date:d2,start:'13:30',end:'16:00',meeting:'Katajanokka terminal entrance',description:'Behind the scenes at a busy ferry terminal: check-in, vehicle lanes and shore power.',image:null,groups:[]}];
+ const goodtoknow=[
+  AR('About the 2027 conference','The 24th Shippax Ferry Conference takes place on board VIKING CINDERELLA, Stockholm–Helsinki–Stockholm, 20–22 April 2027. The conference begins at 12.00 on 20 April and ends after breakfast on 22 April. Theme: optimising vessel lifecycles.\n\nMain programme sessions: RoPax and RoRo ferry executives panel debates, shipbuilding market debates, financing, insurance and ship recycling, keynote speakers, new ships and projects, ferry industry performance and megatrends, new technologies and inspirations, an Interferry update and the Shippax Awards.\n\nThe detailed programme will be published later. The latest information is always at www.shippaxferryconference.com'),
+  AR('Check-in and boarding',"Check-in is at Viking Line's terminal Stadsgården, Tegelvikshamn, in Stockholm on 20 April from 8.45 to 15.20. Embarkation starts at 11.00.\n\nBring your passport, or national ID for European citizens.\n\nAt check-in you receive your boarding card, badge, programme, delegates list, table seating and a folder with information for the conference.\n\nCabins are ready during the afternoon of 20 April. Until then your luggage is stored safely on board."),
+  AR('Getting to the terminal','Arlanda Express runs between Arlanda airport and Stockholm Central Station in 20 minutes.\n\nBy taxi it takes 10–15 minutes from the Central Station to the terminal at Stadsgården, and 60–90 minutes from Arlanda. Taxis wait at Arlanda, at the Central Station and outside the terminal.\n\nTaxi prices are not regulated in Sweden and can vary a lot, so ask the driver about the price before the ride. The organisers recommend Taxi Stockholm, +46 8 15 00 00.\n\nOn arrival back in Stockholm, buses to the Central Station leave from outside the terminal.'),
+  AR('Wi-Fi on board','Wi-Fi is available free of charge on board.'),
+  AR('Time zones','Finland is one hour ahead of Sweden. Times in the timetable are local time.'),
+  AR('Speaker information','Practical information for speakers and moderators will be shared here.',[gSpk.id,gOrg.id]),
+  AR('Contact the organisers','Email conference@shippax.se, send a message to an organiser in the app, or find us at the registration desk on board.')];
+ const excursions=[{id:nid(),title:'Helsinki walking tour',date:d2,start:'13:30',end:'16:00',meeting:'At the gangway, 13:15',description:'Sample excursion. A guided walk through the city centre and the South Harbour. Participants are in the Helsinki walking tour group and get reminders by push message.',image:null,groups:[]},{id:nid(),title:'Ferry terminal visit',date:d2,start:'13:30',end:'16:00',meeting:'Katajanokka terminal entrance',description:'Sample excursion. Behind the scenes at a busy ferry terminal: check-in, vehicle lanes and shore power.',image:null,groups:[]}];
  const N=(title,body,all,groups,status,when)=>({id:nid(),title,body,target:{all,groups},status,sendAt:when,sentAt:status==='sent'?when:null,createdBy:victor.id});
  const notifs=[N('Welcome to the conference app','Complete your profile so other delegates can find you. The programme, speakers and practical information are all here.',true,[],'sent',t-2*D),
-  N('Boarding opens at 13:00','Registration and boarding at Stadsgården terminal open at 13:00. Have your booking reference ready.',true,[],'scheduled',dParse(d1,'12:30').getTime()),
-  N('Speaker briefing at 13:45','All speakers and moderators: briefing in conference room B at 13:45.',false,[gSpk.id,gOrg.id],'scheduled',dParse(d1,'13:30').getTime()),
-  N('Coffee in the exhibition','Coffee is served in the exhibition area until 16:30. Visit our sponsors and exhibitors.',true,[],'scheduled',dParse(d1,'16:00').getTime()),
-  N('Walking tour meets at 13:15','Helsinki walking tour: meet at the gangway at 13:15. Bring a warm jacket.',false,[gExc.id],'scheduled',dParse(d2,'13:00').getTime()),
-  N('Shippax Awards at 19:30','The Shippax Awards and gala dinner start at 19:30 in the main restaurant.',true,[],'scheduled',dParse(d2,'18:30').getTime())];
+  N('Check-in opens at 8.45',"Check-in at Viking Line's terminal Stadsgården opens at 8.45 and closes at 15.20. Bring your passport or national ID.",true,[],'scheduled',dParse(d1,'08:00').getTime()),
+  N('Embarkation at 11.00','Embarkation starts at 11.00. Welcome coffee in the exhibition area, sponsored by Stena RoRo.',true,[],'scheduled',dParse(d1,'10:45').getTime()),
+  N('Speaker briefing at 11.15','All speakers and moderators: briefing in the conference hall at 11.15.',false,[gSpk.id,gOrg.id],'scheduled',dParse(d1,'11:00').getTime()),
+  N('Coffee in the exhibition','Coffee is served in the exhibition area until 16.00. Visit our sponsors and exhibitors.',true,[],'scheduled',dParse(d1,'15:30').getTime()),
+  N('Walking tour meets at 13.15','Helsinki walking tour: meet at the gangway at 13.15. Bring a warm jacket.',false,[gExc.id],'scheduled',dParse(d2,'13:00').getTime()),
+  N('Shippax Awards at 19.30','The Shippax Awards and gala dinner start at 19.30 in the main restaurant.',true,[],'scheduled',dParse(d2,'18:30').getTime())];
  const convs=[{id:nid(),members:[victor.id,anna.id],msgs:[{id:nid(),from:anna.id,text:'Hi Victor, is there a list of the exhibitors yet? I would like to plan a few meetings on board.',at:t-26*H},{id:nid(),from:victor.id,text:'Yes, the exhibitors booked so far are in the app under Exhibitors. More will be added as bookings come in.',at:t-25*H},{id:nid(),from:anna.id,text:'Perfect, see you there.',at:t-25*H+9*6e4}],read:{[victor.id]:t-25*H,[anna.id]:t-25*H+9*6e4}},
   {id:nid(),members:[mikko.id,victor.id],msgs:[{id:nid(),from:mikko.id,text:'Is there still space on the Helsinki walking tour for a colleague of mine?',at:t-3*H}],read:{[mikko.id]:t-3*H}}];
- return {v:2,me:victor.id,settings:{bg:null,logo:null,tagline:'20–22 April 2027 · VIKING CINDERELLA · Stockholm–Helsinki–Stockholm',clockOffset:0},
+ return {v:3,me:victor.id,settings:{bg:null,logo:null,tagline:'20–22 April 2027 · VIKING CINDERELLA · Stockholm–Helsinki–Stockholm',clockOffset:0},
   tiles:TILES.map(x=>Object.assign({},x,{hidden:false})),groups:[gOrg,gSpk,gDel,gSpo,gExc],users,
   items:{programme,speakers,sponsors,exhibitors,goodtoknow,timetable,excursions},notifs,convs,reads:{}};
 }
@@ -532,7 +557,7 @@ function seed(){
 /* ---------- State ---------- */
 let S=null;
 try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){S=null}
-if(!S||S.v!==2){const old=S;S=seed();if(old&&old.settings){S.settings.bg=old.settings.bg||null;S.settings.logo=old.settings.logo||null;S._migrated=true}}
+if(!S||S.v!==3){const old=S;S=seed();if(old&&old.settings){S.settings.bg=old.settings.bg||null;S.settings.logo=old.settings.logo||null;S._migrated=true}}
 let saveT=null,warned=false;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned){warned=true;toast("Changes can't be stored on this device, so they last until you close the page.")}}},150)}
 if(S._migrated){delete S._migrated;save()}
@@ -690,7 +715,7 @@ SEC.exhibitors=()=>{const L=items('exhibitors').filter(canSee).sort((a,b)=>a.nam
 SEC.goodtoknow=()=>{const L=items('goodtoknow').filter(canSee);return page(tileLabel('goodtoknow'),L.length?'<div class="list">'+L.map(a=>'<button class="row" data-act="item" data-s="goodtoknow" data-id="'+a.id+'"><span class="row-ic soft">'+icon('goodtoknow')+'</span><span class="main"><span class="t">'+esc(a.title)+'</span><span class="s one">'+esc(String(a.body||'').split('\n')[0])+'</span>'+restricted(a)+'</span>'+chev+'</button>').join('')+'</div>':empty('Practical information will appear here.','goodtoknow'),{right:addBtn('goodtoknow')})};
 SEC.timetable=()=>{const L=items('timetable').filter(canSee).sort((a,b)=>dParse(a.date,a.time)-dParse(b.date,b.time));const n=now();const days=[...new Set(L.map(x=>x.date))];
  const h=days.map(d=>'<div class="sec-h">'+fmtDayLong(d)+'</div><div class="list">'+L.filter(x=>x.date===d).map(x=>{const past=dParse(x.date,x.time)<n;const inner='<span class="tt-time">'+esc(x.time)+'</span><span class="main"><span class="t">'+esc(x.title)+'</span>'+(x.note?'<span class="s">'+esc(x.note)+'</span>':'')+restricted(x)+'</span>';return isAdmin()?'<button class="row tt'+(past?' past':'')+'" data-act="editItem" data-s="timetable" data-id="'+x.id+'">'+inner+icon('edit','chev')+'</button>':'<div class="row tt'+(past?' past':'')+'">'+inner+'</div>'}).join('')+'</div>').join('');
- return page(tileLabel('timetable'),(h||empty('The timetable will be published soon.','timetable'))+'<p class="note">'+icon('info')+'<span>Draft times, to be confirmed when the official timetable is published. Times are local time on board.</span></p>',{right:addBtn('timetable')})};
+ return page(tileLabel('timetable'),(h||empty('The timetable will be published soon.','timetable'))+'<p class="note">'+icon('info')+'<span>Official timetable for VIKING CINDERELLA. Times are local time.</span></p>',{right:addBtn('timetable')})};
 SEC.excursions=()=>{const L=items('excursions').filter(canSee).sort((a,b)=>dParse(a.date,a.start)-dParse(b.date,b.start));return page(tileLabel('excursions'),L.length?L.map(e=>'<button class="exc" data-act="item" data-s="excursions" data-id="'+e.id+'">'+(e.image?'<span class="exc-img" style="background-image:url('+e.image+')"></span>':'<span class="exc-img ph">'+icon('excursions')+'</span>')+'<span class="exc-body"><span class="t">'+esc(e.title)+'</span><span class="s">'+fmtDay(e.date)+(e.start?' · '+e.start+(e.end?'–'+e.end:''):'')+'</span>'+(e.meeting?'<span class="s">Meeting point: '+esc(e.meeting)+'</span>':'')+restricted(e)+'</span></button>').join(''):empty('Excursions will be announced here.','excursions'),{right:addBtn('excursions')})};
 function personRow(u,act){return '<button class="row" data-act="'+(act||'profile')+'" data-uid="'+u.id+'">'+avatar(u,48)+'<span class="main"><span class="t">'+esc(uname(u))+(u.id===S.me?' <span class="you">(you)</span>':'')+(u.role==='admin'?' <span class="pill red sm">Organiser</span>':'')+'</span><span class="s one">'+esc([u.title,u.company].filter(Boolean).join(', '))+'</span></span>'+chev+'</button>'}
 const directory=()=>S.users.filter(u=>u.status==='active'&&(u.visible!==false||u.id===S.me)).sort(byName);
@@ -804,7 +829,7 @@ function searchResults(q){q=String(q||'').trim();if(q.length<2)return '<p class=
 VIEWS.searchRoot=v=>page('Search','<input type="search" class="search" id="q" placeholder="Search sessions, people, sponsors…" aria-label="Search" data-filter="global" value="'+esc(v.q||'')+'"><div class="stack" id="results">'+searchResults(v.q)+'</div>');
 
 /* ---------- Settings ---------- */
-const QUICK=[['2027-04-20','14:40','Day 1, 14:40'],['2027-04-20','16:30','Day 1, 16:30'],['2027-04-21','12:59','Day 2, 12:59'],['2027-04-22','09:00','Day 3, 09:00']];
+const QUICK=[['2027-04-20','12:10','Day 1, 12:10'],['2027-04-20','14:40','Day 1, 14:40'],['2027-04-21','12:59','Day 2, 12:59'],['2027-04-22','08:00','Day 3, 08:00']];
 VIEWS.settingsRoot=()=>{const u=me();const n=now();const off=!!S.settings.clockOffset;
  return page('Settings','<button class="card row" data-act="go" data-v="editProfile" style="border-top:1px solid var(--line)">'+avatar(u,58)+'<span class="main"><span class="t">'+esc(uname(u))+'</span><span class="s">'+esc([u.title,u.company].filter(Boolean).join(', ')||u.email)+'</span><span class="s" style="color:var(--red);font-weight:600">Edit profile</span></span>'+chev+'</button>'
  +'<div class="list"><label class="toggle-row"><span><b>Push notifications</b><small>Important information from the organisers</small></span><input type="checkbox" class="switch" data-toggle="push"'+(u.push!==false?' checked':'')+'></label><label class="toggle-row"><span><b>Show me in the delegate list</b><small>Other delegates can find you and message you</small></span><input type="checkbox" class="switch" data-toggle="visible"'+(u.visible!==false?' checked':'')+'></label></div>'
